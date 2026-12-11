@@ -1,0 +1,13 @@
+base:
+  - {_target_: monai.transforms.RandBiasField, prob: 0.3, coeff_range: [0.0, 0.3]}
+  - {_target_: monai.transforms.RandAdjustContrast, prob: 0.3, gamma: [0.8, 1.2]}
+  - {_target_: monai.transforms.RandScaleIntensity, prob: 0.3, factors: 0.15, channel_wise: true}
+  - {_target_: monai.transforms.RandShiftIntensity, prob: 0.3, offsets: 0.1, channel_wise: true}
+  - {_target_: monai.transforms.RandGaussianNoise, prob: 0.3, std: 0.05}
+  - {_target_: monai.transforms.RandGaussianSmooth, prob: 0.3}
+
+global:
+  - []
+  - []
+
+local: []

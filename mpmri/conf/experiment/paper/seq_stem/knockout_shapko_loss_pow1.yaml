@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+  - /experiment/paper/seq_stem/knockout_shapko_loss
+  - _self_
+
+family: lejepa
+run_name: paper_seq_stem_knockout_shapko_loss_pow1
+
+train:
+  knockout:
+    rate_map: power
+    gamma: 1
+    floor_mix: 0.1
+    shapley_smoothing: 1.0

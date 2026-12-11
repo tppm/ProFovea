@@ -1,0 +1,12 @@
+# @package _global_
+defaults:
+  - /experiment/nnfoundation/_base
+  - /experiment/nnfoundation/_vit
+  - /transforms@preset.transforms: glovita_seg
+  - _self_
+
+family: nnfoundation
+run_name: nnfoundation_vit_glovita_finetune
+
+preset:
+  spacing: [1.0, 1.0, 1.0]

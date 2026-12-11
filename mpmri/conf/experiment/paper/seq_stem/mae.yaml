@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+  - /experiment/paper/mae/default
+  - override /aug: strong
+  - _self_
+
+family: mae
+run_name: paper_seq_stem_mae
+
+model:
+  stem: per_sequence
+
+train:
+  global_batch_size: 256

@@ -1,0 +1,13 @@
+# @package _global_
+defaults:
+  - /experiment/paper/seq_stem/default
+  - _self_
+
+family: lejepa
+run_name: paper_seq_stem_fovea_ball
+
+model:
+  foveation:
+    patch_mm: [16, 8, 4]
+    radii_mm: [36, 26]
+    metric: ball

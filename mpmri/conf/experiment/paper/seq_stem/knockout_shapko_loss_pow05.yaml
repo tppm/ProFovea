@@ -1,0 +1,11 @@
+# @package _global_
+defaults:
+  - /experiment/paper/seq_stem/knockout_shapko_loss_pow1
+  - _self_
+
+family: lejepa
+run_name: paper_seq_stem_knockout_shapko_loss_pow05
+
+train:
+  knockout:
+    gamma: 0.5

@@ -1,0 +1,31 @@
+pathway: profound
+profound_arch: convnext
+checkpoint: /path/to/profound/checkpoint_799_1.pth
+eval_root: /path_to/profound_alpha_eval
+data: mpmri/configs/data.yaml
+sequences: [t2, adc, dwi]
+
+preset:
+  spacing: [1.0, 1.0, 1.0]
+  size: [224, 224, 64]
+  crop: center
+  cache_dir: null
+  transforms:
+    - {_target_: monai.transforms.LoadImaged, keys: [t2, adc, dwi], ensure_channel_first: true}
+    - {_target_: monai.transforms.Orientationd, keys: [t2, adc, dwi], axcodes: RAS, labels: [[L, R], [P, A], [I, S]]}
+    - {_target_: monai.transforms.ResampleToMatchd, keys: [adc, dwi], key_dst: t2, mode: bilinear}
+    - {_target_: monai.transforms.Spacingd, keys: [t2, adc, dwi], pixdim: [1.0, 1.0, 1.0], mode: bilinear}
+    - {_target_: monai.transforms.ConcatItemsd, keys: [t2, dwi, adc], name: image}
+    - {_target_: monai.transforms.NormalizeIntensityd, keys: image, nonzero: true, channel_wise: true}
+    - {_target_: monai.transforms.ResizeWithPadOrCropd, keys: image, spatial_size: [224, 224, 64]}
+    - {_target_: monai.transforms.CastToTyped, keys: image, dtype: float32}
+    - {_target_: monai.transforms.SelectItemsd, keys: image}
+
+normalize: true
+
+
+aug: mpmri/conf/aug/light.yaml
+
+train:
+  hidden: 768
+  layers: 4

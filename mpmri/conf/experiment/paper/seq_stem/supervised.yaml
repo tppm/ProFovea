@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - /experiment/paper/supervised/long
+  - _self_
+
+family: supervised
+run_name: paper_seq_stem_supervised
+
+model:
+  stem: per_sequence

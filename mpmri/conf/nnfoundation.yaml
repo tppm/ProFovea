@@ -1,0 +1,3 @@
+defaults:
+  - experiment: nnfoundation/vit_glovita
+  - _self_

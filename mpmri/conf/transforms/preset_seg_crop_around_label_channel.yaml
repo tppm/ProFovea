@@ -1,0 +1,10 @@
+- {_target_: monai.transforms.LoadImaged, keys: [t2, adc, dwi, seg], ensure_channel_first: true}
+- {_target_: monai.transforms.Orientationd, keys: [t2, adc, dwi, seg], axcodes: RAS, labels: [[L, R], [P, A], [I, S]]}
+- {_target_: monai.transforms.ResampleToMatchd, keys: [adc, dwi, seg], key_dst: t2, mode: [bilinear, bilinear, nearest]}
+- {_target_: monai.transforms.Spacingd, keys: [t2, adc, dwi, seg], pixdim: "${preset.spacing}", mode: [bilinear, bilinear, bilinear, nearest]}
+- {_target_: monai.transforms.NormalizeIntensityd, keys: [t2, adc, dwi]}
+- {_target_: mpmri.data.segmentation.SelectLabeld, keys: seg, label: "${preset.seg.label}"}
+- {_target_: mpmri.data.segmentation.CropAroundLabelCentroidd, keys: [t2, adc, dwi, seg], seg_key: seg, label: 1, roi_size: "${preset.size}"}
+- {_target_: monai.transforms.ConcatItemsd, keys: [t2, adc, dwi, seg], name: image}
+- {_target_: monai.transforms.CastToTyped, keys: image, dtype: float16}
+- {_target_: monai.transforms.SelectItemsd, keys: image}

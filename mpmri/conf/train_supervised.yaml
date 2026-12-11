@@ -1,0 +1,11 @@
+defaults:
+  - experiment: paper/supervised/default
+  - _self_
+  - override hydra/job_logging: stdout
+
+hydra:
+  output_subdir: null
+  job:
+    chdir: false
+  run:
+    dir: .

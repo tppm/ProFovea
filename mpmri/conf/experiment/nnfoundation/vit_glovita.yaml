@@ -1,0 +1,12 @@
+# @package _global_
+defaults:
+  - /experiment/nnfoundation/_base
+  - /experiment/nnfoundation/_vit
+  - _self_
+
+family: nnfoundation
+pathway: glovita
+run_name: nnfoundation_vit_glovita
+
+glovita:
+  features_root: /path/to/experiments/nnfoundation_glovita

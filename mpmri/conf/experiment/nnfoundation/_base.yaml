@@ -1,0 +1,26 @@
+# @package _global_
+defaults:
+  - /data: prostate_mri
+  - /aug: strong
+  - _self_
+
+family: nnfoundation
+pathway: nnfoundation
+sequences: [t2, adc, dwi]
+normalize: true
+log_root: /path/to/experiments
+eval_root: /path/to/experiments/nnfoundation_eval
+eval_batch_size: 2
+
+preset:
+  size: [192, 192, 192]
+  cache_dir: null
+  seg:
+    dir: /path/to/data/segmentations/Dataset850_TotalSegMRI_part1_organs_1088subj
+    label: 17
+    naming: study_dir
+    binarize: false
+
+nnfoundation:
+  stack_sequences: true
+  gradient_checkpointing: false

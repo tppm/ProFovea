@@ -1,0 +1,15 @@
+# @package _global_
+defaults:
+  - /experiment/paper/lejepa/default
+  - override /aug: strong
+  - _self_
+
+family: lejepa
+run_name: paper_seq_stem_default
+
+model:
+  stem: per_sequence
+
+train:
+  batch_size: 128
+  global_batch_size: 256

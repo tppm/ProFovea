@@ -1,0 +1,11 @@
+# @package _global_
+defaults:
+  - /experiment/paper/seq_stem/fovea_mask
+  - _self_
+
+family: lejepa
+run_name: paper_seq_stem_fovea_mask_330
+
+model:
+  foveation:
+    splits: [20, 40]

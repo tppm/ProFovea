@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - /experiment/paper/supervised/default
+  - _self_
+
+family: supervised
+run_name: paper_supervised_long
+
+supervised:
+  epochs: 300

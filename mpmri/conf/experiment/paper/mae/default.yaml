@@ -1,0 +1,21 @@
+# @package _global_
+defaults:
+  - /experiment/paper/_base
+  - _self_
+
+family: mae
+run_name: paper_mae_default
+
+masking:
+  masking_ratio: 0.75
+
+train:
+  batch_size: 128
+  lr: 1.5e-4
+  lr_scaling: linear
+  weight_decay: 0.05
+  decoder_hidden: 384
+  decoder_layers: 4
+  decoder_heads: 6
+  decoder_mlp_dim: 1536
+  clip_grad: 3.0

@@ -1,0 +1,17 @@
+# @package _global_
+defaults:
+  - /experiment/paper/_base
+  - _self_
+
+family: supervised
+run_name: paper_supervised_default
+
+model:
+  gradient_checkpointing: true
+
+supervised:
+  epochs: 100
+  warmup_epochs: 5
+  batch_size: 32
+  lr: 1.0e-4
+  weight_decay: 0.05

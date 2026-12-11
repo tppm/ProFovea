@@ -1,0 +1,7 @@
+- {_target_: monai.transforms.LoadImaged, keys: [t2, adc, dwi, seg], ensure_channel_first: true}
+- {_target_: monai.transforms.ResampleToMatchd, keys: [adc, dwi, seg], key_dst: t2, mode: [3, 3, nearest], padding_mode: zeros}
+- {_target_: mpmri.data.segmentation.NNUNetPreprocessd, keys: [t2, adc, dwi], seg_key: seg, spacing: "${preset.spacing}"}
+- {_target_: mpmri.data.segmentation.RoiCropWithPadd, keys: [t2, adc, dwi], seg_key: seg, label: "${preset.seg.label}", roi_size: "${preset.size}"}
+- {_target_: monai.transforms.ConcatItemsd, keys: [t2, adc, dwi], name: image}
+- {_target_: monai.transforms.CastToTyped, keys: image, dtype: float32}
+- {_target_: monai.transforms.SelectItemsd, keys: image}

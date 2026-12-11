@@ -1,0 +1,43 @@
+# @package _global_
+defaults:
+  - /data: prostate_mri
+  - /transforms@preset.transforms: preset_seg
+  - /aug: light
+  - _self_
+
+sequences: [t2, adc, dwi]
+normalize: true
+pathway: preset
+log_root: /path/to/experiments
+
+preset:
+  spacing: [0.5, 0.5, 3.0]
+  size: [160, 160, 24]
+  local_size: [80, 80, 16]
+  global_pct: [0.737, 1.0]
+  local_pct: [0.368, 0.737]
+  cache_dir: "/path/to/cache/"
+  seg:
+    dir: /path/to/data/segmentations/Dataset850_TotalSegMRI_part1_organs_1088subj
+    label: 17
+    naming: study_dir
+    binarize: false
+
+patch:
+  t2: [16, 16, 4]
+
+model:
+  num_register_tokens: 4
+  rope_normalize: true
+  gradient_checkpointing: false
+
+train:
+  global_batch_size: 512
+  epochs: 500
+  warmup_steps: 1000
+  hidden: 768
+  heads: 12
+  mlp_dim: 3072
+  layers: 12
+  num_workers: 8
+  checkpoint_every: 10

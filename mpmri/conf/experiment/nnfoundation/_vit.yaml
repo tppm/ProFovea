@@ -1,0 +1,12 @@
+# @package _global_
+checkpoint: /path/to/checkpoints/nnFoundation/vit/checkpoint_final.pth
+
+nnfoundation:
+  arch: vit
+
+patch:
+  t2: [8, 8, 8]
+
+train:
+  hidden: 1056
+  layers: 40

@@ -1,0 +1,24 @@
+# @package _global_
+defaults:
+  - /experiment/paper/_base
+  - _self_
+
+family: lejepa
+run_name: paper_lejepa_default
+
+model:
+  gradient_checkpointing: true
+
+train:
+  batch_size: 256
+  lr: 5.0e-4
+  lr_scaling: sqrt
+  weight_decay: 0.05
+  proj_dim: 64
+  proj_hidden_dim: 2048
+  lambd: 0.05
+  num_slices: 1024
+  sigreg_reference_batch: 128
+  n_local: 10
+  n_global_views: 2
+  grad_clip: 3.0

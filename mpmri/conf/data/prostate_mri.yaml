@@ -1,0 +1,6 @@
+root: /path/to/data/Prostate_10K/
+image_root: /path/to/data/Prostate_10K/nifti_sitk_v2/
+
+train: splits/pretraining/pretrain_train_complete.csv
+val: splits/pretraining/pretrain_val_complete.csv
+test: splits//pretraining/pretrain_test_complete.csv

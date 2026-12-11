@@ -1,0 +1,18 @@
+# @package _global_
+defaults:
+  - /experiment/paper/seq_stem/default
+  - _self_
+
+family: lejepa
+run_name: paper_seq_stem_knockout_shapko_loss
+
+train:
+  knockout:
+    mode: shapko_loss
+    warmup_steps: 1528
+    every_steps: 100
+    halflife_steps: 100
+    delta: 0.5
+    rate_min: 0.02
+    rate_max: 0.30
+    rate_smoothing: 1.0

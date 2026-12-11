@@ -1,0 +1,19 @@
+# @package _global_
+defaults:
+  - /experiment/paper/seq_stem/default
+  - override /transforms@preset.transforms: preset_seg_crop_around_label_channel
+  - _self_
+
+family: lejepa
+run_name: paper_seq_stem_fovea_mask
+
+preset:
+  seg:
+    channel: true
+
+model:
+  foveation:
+    patch_mm: [16, 8, 4]
+    metric: mask
+    splits: [54, 96]
+    margin_mm: 4
